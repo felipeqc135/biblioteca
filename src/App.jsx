@@ -11,13 +11,13 @@ import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 
 export default function App() {
-  // Estado elevado: compartilhado por vários componentes (lifting state up)
+  // Estados compartilhados ficam aqui (lifting state up)
   const [generoAtivo, setGeneroAtivo] = useState("Todos");
   const [emprestimos, setEmprestimos] = useState([]); // guarda só os ids
   const [temaEscuro, setTemaEscuro] = useState(false);
   const [mostrarAtividade, setMostrarAtividade] = useState(true);
 
-  // Derivado do estado (sem segundo estado contando itens)
+  // Calculado a partir de emprestimos (sem estado extra)
   const livrosEmprestados = books.filter((book) => emprestimos.includes(book.id));
 
   function selecionarGenero(genero) {
@@ -27,7 +27,7 @@ export default function App() {
 
   function emprestar(book) {
     if (!book.available || emprestimos.includes(book.id)) return;
-    setEmprestimos((anteriores) => [...anteriores, book.id]); // imutável
+    setEmprestimos((anteriores) => [...anteriores, book.id]); // array novo, sem push
     emit("activity", `Livro emprestado: ${book.title}`);
   }
 
@@ -38,35 +38,28 @@ export default function App() {
   }
 
   return (
-    // A classe "dark" fica no ancestral: as variantes dark: valem para os descendentes
+    // A classe "dark" fica no elemento de fora; o dark: vale para quem está dentro
     <div className={temaEscuro ? "dark" : ""}>
-      <div className="min-h-screen bg-stone-50 text-stone-900 dark:bg-stone-950 dark:text-stone-100">
+      <div className="min-h-screen bg-white text-black dark:bg-stone-900 dark:text-white">
         <Header
           totalEmprestimos={emprestimos.length}
           temaEscuro={temaEscuro}
           onAlternarTema={() => setTemaEscuro((atual) => !atual)}
         />
-        <main className="mx-auto max-w-5xl space-y-6 px-4 py-6">
-          <section id="catalogo" className="space-y-4">
-            <FilterBar generoAtivo={generoAtivo} onSelecionarGenero={selecionarGenero} />
-            <BookGrid
-              books={books}
-              generoAtivo={generoAtivo}
-              emprestimos={emprestimos}
-              onEmprestar={emprestar}
-            />
-          </section>
-
-          <section id="reservas" className="grid grid-cols-1 gap-4 md:grid-cols-3">
-            <LoanPanel livros={livrosEmprestados} onDevolver={devolver} />
-            <ReservationForm />
-            <div className="space-y-2">
-              <Button variant="outline" onClick={() => setMostrarAtividade((v) => !v)}>
-                {mostrarAtividade ? "Fechar atividade" : "Abrir atividade"}
-              </Button>
-              {mostrarAtividade && <ActivityPanel />}
-            </div>
-          </section>
+        <main id="catalogo" className="mx-auto max-w-5xl space-y-4 p-4">
+          <FilterBar generoAtivo={generoAtivo} onSelecionarGenero={selecionarGenero} />
+          <BookGrid
+            books={books}
+            generoAtivo={generoAtivo}
+            emprestimos={emprestimos}
+            onEmprestar={emprestar}
+          />
+          <LoanPanel livros={livrosEmprestados} onDevolver={devolver} />
+          <ReservationForm />
+          <Button variant="outline" onClick={() => setMostrarAtividade((v) => !v)}>
+            {mostrarAtividade ? "Fechar atividade" : "Abrir atividade"}
+          </Button>
+          {mostrarAtividade && <ActivityPanel />}
         </main>
         <Footer />
       </div>

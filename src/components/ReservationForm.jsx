@@ -5,7 +5,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { emit } from "@/lib/eventBus";
 
 /**
- * Valida um e-mail simples: tem "@" e um ponto depois do "@".
+ * Confere se o e-mail tem "@" e um ponto depois dele.
  * @param {string} valor
  */
 function emailValido(valor) {
@@ -21,7 +21,7 @@ export default function ReservationForm() {
     event.preventDefault(); // evita recarregar a página
     const limpo = email.trim();
 
-    if (limpo === "" || !emailValido(limpo)) {
+    if (!emailValido(limpo)) {
       setErro("Digite seu e-mail para continuar.");
       setConfirmacao("");
       return;
@@ -35,33 +35,23 @@ export default function ReservationForm() {
 
   function handleChange(event) {
     setEmail(event.target.value);
-    if (erro) setErro(""); // o erro some quando o usuário corrige
+    setErro(""); // o erro some quando o usuário digita
   }
 
   return (
     <Card>
       <CardContent>
-        <h2 className="mb-3 font-serif text-lg font-bold">Reservar por e-mail</h2>
+        <h2 className="mb-2 text-lg font-bold">Reservar por e-mail</h2>
         <form onSubmit={handleSubmit} className="space-y-2" noValidate>
-          <label htmlFor="email-reserva" className="text-sm">
-            Avisamos quando o livro estiver livre.
-          </label>
           <Input
-            id="email-reserva"
             type="email"
             value={email}
             onChange={handleChange}
             placeholder="voce@exemplo.com"
             className="focus:ring-2 focus:ring-emerald-600"
           />
-          {erro && (
-            <p role="alert" className="text-sm text-red-600 dark:text-red-400">
-              {erro}
-            </p>
-          )}
-          {confirmacao && (
-            <p className="text-sm text-emerald-700 dark:text-emerald-400">{confirmacao}</p>
-          )}
+          {erro && <p className="text-sm text-red-600">{erro}</p>}
+          {confirmacao && <p className="text-sm text-emerald-700">{confirmacao}</p>}
           <Button type="submit" className="hover:bg-emerald-700">
             Reservar
           </Button>
