@@ -22,7 +22,7 @@ export default function App() {
     );
   }, [temaEscuro]);
 
-  // Filtro por gênero (RF3) e busca por título/autor.
+  // Filtro por seção da estante (RF3) e busca no fichário.
   const [genero, setGenero] = useState("Todos");
   const [busca, setBusca] = useState("");
 
@@ -74,39 +74,52 @@ export default function App() {
 
   return (
     <div className="bg-background text-foreground min-h-screen">
-      <header className="border-b">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-4 px-4 py-4">
-          <div className="flex flex-1 items-center gap-2">
-            <Library className="size-7" />
+      {/* Placa da biblioteca: verde de sala de leitura com filete de latão. */}
+      <header className="border-b-4 border-accent bg-primary text-primary-foreground">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-4 px-4 py-5">
+          <div className="flex flex-1 items-center gap-3">
+            <Library className="size-9" />
             <div>
-              <h1 className="text-xl leading-none font-bold">
+              <h1 className="font-display text-2xl leading-none font-bold tracking-wide">
                 Biblioteca Digital
               </h1>
-              <p className="text-muted-foreground text-sm">
-                Catálogo da biblioteca — Trabalho 02 · PTAC 2
+              <p className="mt-1 text-sm opacity-80">
+                Sala de Leitura · Acervo Geral · Aberta de segunda a sexta,
+                das 8h às 18h
               </p>
             </div>
           </div>
-          <Badge variant="secondary" className="text-sm">
+          <Badge
+            variant="secondary"
+            className="bg-primary-foreground/15 text-sm text-primary-foreground"
+          >
             <BookMarked className="size-4" />
             {totalEmprestimos}{" "}
-            {totalEmprestimos === 1 ? "empréstimo ativo" : "empréstimos ativos"}
+            {totalEmprestimos === 1 ? "livro emprestado" : "livros emprestados"}
           </Badge>
           <Button
             variant="outline"
-            size="icon"
+            size="sm"
             onClick={() => setTemaEscuro((v) => !v)}
-            aria-label={temaEscuro ? "Mudar para tema claro" : "Mudar para tema escuro"}
+            aria-label={temaEscuro ? "Acender a luz da sala" : "Apagar a luz da sala"}
+            className="border-primary-foreground/40 bg-transparent text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground"
           >
             {temaEscuro ? <Sun /> : <Moon />}
+            {temaEscuro ? "Acender a luz" : "Luz da sala"}
           </Button>
         </div>
       </header>
 
       <main className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-6">
-        {/* Filtro por gênero (RF3) */}
+        <p className="font-display text-center text-lg italic opacity-80">
+          “Silêncio, por favor — e devolva o livro em até 14 dias.”
+        </p>
+
+        {/* Seções da estante (RF3) e fichário de busca. */}
         <section className="flex flex-wrap items-center gap-2">
-          <span className="text-sm font-medium">Gênero:</span>
+          <span className="font-display text-sm font-bold tracking-wide uppercase">
+            Seções da estante:
+          </span>
           {["Todos", ...GENEROS].map((g) => (
             <Button
               key={g}
@@ -121,18 +134,18 @@ export default function App() {
             type="search"
             value={busca}
             onChange={(e) => setBusca(e.target.value)}
-            placeholder="Buscar por título ou autor..."
-            className="border-input bg-transparent ml-auto h-9 w-full rounded-md border px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring sm:w-64"
+            placeholder="Procurar no fichário por título ou autor..."
+            className="border-input bg-card ml-auto h-9 w-full rounded-md border px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring sm:w-64"
           />
         </section>
 
         <p className="text-muted-foreground text-sm">
           {visiveis.length}{" "}
-          {visiveis.length === 1 ? "livro encontrado" : "livros encontrados"}{" "}
-          · {livros.length} no acervo · {GENEROS.length} gêneros
+          {visiveis.length === 1 ? "livro na estante" : "livros na estante"}{" "}
+          · {livros.length} no acervo · {GENEROS.length} seções
         </p>
 
-        {/* Catálogo (RF2) */}
+        {/* Estante (RF2): os livros ficam sobre a prateleira de madeira. */}
         <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {visiveis.map((livro) => (
             <LivroCard
@@ -145,19 +158,20 @@ export default function App() {
             />
           ))}
         </section>
+        <div className="shelf" aria-hidden="true" />
 
         {visiveis.length === 0 && (
           <p className="text-muted-foreground py-8 text-center">
-            Nenhum livro encontrado para esse filtro.
+            Nenhum livro encontrado nessa seção do fichário.
           </p>
         )}
 
-        {/* Painel de Atividade (RF8) */}
+        {/* Livro de Registro (RF8) */}
         <PainelAtividade />
       </main>
 
       <footer className="border-t py-4 text-center text-sm text-muted-foreground">
-        Biblioteca Digital · React + Vite + Tailwind CSS v4 + shadcn/ui
+        Biblioteca Digital · Sala de Leitura · Trabalho 02 · PTAC 2
       </footer>
     </div>
   );

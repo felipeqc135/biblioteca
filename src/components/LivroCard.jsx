@@ -67,19 +67,38 @@ export default function LivroCard({
 
   return (
     <Card className="overflow-hidden pt-0">
-      {/* Capa do livro: bloco de cor com as iniciais, sem imagem externa. */}
+      {/* Capa de tecido do livro: moldura dourada, lombada à esquerda e
+          corte de páginas à direita, como um volume encadernado. */}
       <div
-        className="flex h-36 items-center justify-center"
+        className="flex h-40"
         style={{ backgroundColor: livro.cor }}
       >
-        <span className="px-4 text-center text-lg font-bold text-white">
-          {livro.titulo}
-        </span>
+        <div
+          className="w-2 shrink-0 bg-black/25"
+          aria-hidden="true"
+        />
+        <div className="m-3 flex flex-1 flex-col items-center justify-center gap-1 border border-white/50 px-3 py-2 text-center">
+          <span className="font-display text-lg leading-tight font-bold text-white">
+            {livro.titulo}
+          </span>
+          <span className="text-xs tracking-widest text-white/80 uppercase">
+            {livro.autor}
+          </span>
+        </div>
+        <div
+          className="w-1.5 shrink-0"
+          style={{
+            backgroundImage:
+              "repeating-linear-gradient(to bottom, rgba(255,255,255,0.85) 0 2px, rgba(0,0,0,0.15) 2px 4px)",
+          }}
+          aria-hidden="true"
+        />
       </div>
       <CardHeader>
-        <CardTitle className="text-base">{livro.titulo}</CardTitle>
+        <CardTitle className="font-display text-base">{livro.titulo}</CardTitle>
         <CardDescription>
-          {livro.autor} · {livro.ano} · {livro.paginas} páginas
+          {livro.autor} · {livro.ano} · {livro.paginas} páginas · Código{" "}
+          {livro.codigo}
         </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-2">
@@ -128,10 +147,12 @@ export default function LivroCard({
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>Reservar “{livro.titulo}”</DialogTitle>
+              <DialogTitle className="font-display">
+                Reservar “{livro.titulo}”
+              </DialogTitle>
               <DialogDescription>
                 Informe seu e-mail para receber o aviso quando o livro estiver
-                disponível para retirada.
+                disponível para retirada no balcão.
               </DialogDescription>
             </DialogHeader>
             <div className="flex flex-col gap-2">

@@ -1,25 +1,26 @@
-// Dados da biblioteca, separados da interface (RF1: estrutura e dados separados).
-// Cada livro tem uma cor de capa (placeholder em CSS, sem imagem externa).
+// Dados do acervo, separados da interface (RF1: estrutura e dados separados).
+// Cada livro tem uma cor de capa de tecido e um código de estante, como numa
+// biblioteca de verdade: o código diz a seção e a letra do sobrenome do autor.
 export const GENEROS = [
   "Romance",
-  "Fantasia",
-  "Ficção Científica",
-  "Mistério",
+  "Distopia",
+  "Suspense",
+  "Poesia",
   "Biografia",
-  "História",
+  "Fantasia",
 ];
 
 export const livros = [
-  { id: 1, titulo: "Dom Casmurro", autor: "Machado de Assis", genero: "Romance", ano: 1899, paginas: 256, cor: "#7c3aed", exemplares: 3 },
-  { id: 2, titulo: "Capitães da Areia", autor: "Jorge Amado", genero: "Romance", ano: 1937, paginas: 280, cor: "#db2777", exemplares: 2 },
-  { id: 3, titulo: "O Senhor dos Anéis: A Sociedade do Anel", autor: "J. R. R. Tolkien", genero: "Fantasia", ano: 1954, paginas: 576, cor: "#059669", exemplares: 4 },
-  { id: 4, titulo: "Harry Potter e a Pedra Filosofal", autor: "J. K. Rowling", genero: "Fantasia", ano: 1997, paginas: 264, cor: "#2563eb", exemplares: 5 },
-  { id: 5, titulo: "Duna", autor: "Frank Herbert", genero: "Ficção Científica", ano: 1965, paginas: 680, cor: "#d97706", exemplares: 3 },
-  { id: 6, titulo: "Fundação", autor: "Isaac Asimov", genero: "Ficção Científica", ano: 1951, paginas: 296, cor: "#0891b2", exemplares: 2 },
-  { id: 7, titulo: "O Nome da Rosa", autor: "Umberto Eco", genero: "Mistério", ano: 1980, paginas: 512, cor: "#4d7c0f", exemplares: 2 },
-  { id: 8, titulo: "Assassinato no Expresso do Oriente", autor: "Agatha Christie", genero: "Mistério", ano: 1934, paginas: 256, cor: "#b91c1c", exemplares: 3 },
-  { id: 9, titulo: "Steve Jobs", autor: "Walter Isaacson", genero: "Biografia", ano: 2011, paginas: 656, cor: "#475569", exemplares: 2 },
-  { id: 10, titulo: "O Diário de Anne Frank", autor: "Anne Frank", genero: "Biografia", ano: 1947, paginas: 352, cor: "#a16207", exemplares: 4 },
-  { id: 11, titulo: "1808", autor: "Laurentino Gomes", genero: "História", ano: 2007, paginas: 416, cor: "#0f766e", exemplares: 3 },
-  { id: 12, titulo: "A Segunda Guerra Mundial", autor: "Antony Beevor", genero: "História", ano: 2012, paginas: 928, cor: "#6d28d9", exemplares: 1 },
+  { id: 1, titulo: "Torto Arado", autor: "Itamar Vieira Junior", genero: "Romance", ano: 2019, paginas: 264, cor: "#7c2d12", codigo: "869.3 VIE", exemplares: 3 },
+  { id: 2, titulo: "Vidas Secas", autor: "Graciliano Ramos", genero: "Romance", ano: 1938, paginas: 176, cor: "#92400e", codigo: "869.3 RAM", exemplares: 2 },
+  { id: 3, titulo: "Admirável Mundo Novo", autor: "Aldous Huxley", genero: "Distopia", ano: 1932, paginas: 288, cor: "#1e3a5f", codigo: "823 HUX", exemplares: 3 },
+  { id: 4, titulo: "Fahrenheit 451", autor: "Ray Bradbury", genero: "Distopia", ano: 1953, paginas: 256, cor: "#991b1b", codigo: "823 BRA", exemplares: 2 },
+  { id: 5, titulo: "A Paciente Silenciosa", autor: "Alex Michaelides", genero: "Suspense", ano: 2019, paginas: 352, cor: "#312e81", codigo: "823 MIC", exemplares: 4 },
+  { id: 6, titulo: "Um Corpo na Biblioteca", autor: "Agatha Christie", genero: "Suspense", ano: 1942, paginas: 272, cor: "#4c0519", codigo: "823 CHR", exemplares: 3 },
+  { id: 7, titulo: "Morte e Vida Severina", autor: "João Cabral de Melo Neto", genero: "Poesia", ano: 1955, paginas: 112, cor: "#365314", codigo: "869.1 CAB", exemplares: 2 },
+  { id: 8, titulo: "Os Lusíadas", autor: "Luís de Camões", genero: "Poesia", ano: 1572, paginas: 432, cor: "#78350f", codigo: "869.1 CAM", exemplares: 3 },
+  { id: 9, titulo: "Longo Caminho para a Liberdade", autor: "Nelson Mandela", genero: "Biografia", ano: 1994, paginas: 688, cor: "#134e4a", codigo: "920 MAN", exemplares: 2 },
+  { id: 10, titulo: "Minha História", autor: "Michelle Obama", genero: "Biografia", ano: 2018, paginas: 448, cor: "#581c87", codigo: "920 OBA", exemplares: 3 },
+  { id: 11, titulo: "A Biblioteca da Meia-Noite", autor: "Matt Haig", genero: "Fantasia", ano: 2020, paginas: 308, cor: "#0f766e", codigo: "823 HAI", exemplares: 4 },
+  { id: 12, titulo: "Coraline", autor: "Neil Gaiman", genero: "Fantasia", ano: 2002, paginas: 208, cor: "#1e293b", codigo: "823 GAI", exemplares: 2 },
 ];
