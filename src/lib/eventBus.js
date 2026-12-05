@@ -1,25 +1,18 @@
-// Event bus (padrão Observer) — RF8
-// Guarda, para cada nome de evento, a lista de funções interessadas.
-const listeners = {};
+// EventBus simples no padrão Observer: quem publica um evento não precisa
+// saber quem está ouvindo, e quem ouve não precisa saber quem publicou.
+// O Painel de Atividade assina ("subscribe") os eventos e o useEffect dele
+// cancela a inscrição no cleanup, para não acumular ouvintes.
+const ouvintes = new Map();
 
-/**
- * Inscreve uma função para receber um evento.
- * @param {string} eventName nome do evento
- * @param {(payload: any) => void} callback função chamada a cada emit
- * @returns {() => void} função que cancela a inscrição (unsubscribe)
- */
-export function subscribe(eventName, callback) {
-  listeners[eventName] = [...(listeners[eventName] ?? []), callback];
+export function subscribe(evento, funcao) {
+  if (!ouvintes.has(evento)) ouvintes.set(evento, new Set());
+  ouvintes.get(evento).add(funcao);
+  // Devolve a função de cancelamento, usada no cleanup do useEffect.
   return () => {
-    listeners[eventName] = (listeners[eventName] ?? []).filter((fn) => fn !== callback);
+    ouvintes.get(evento)?.delete(funcao);
   };
 }
 
-/**
- * Publica um evento para todos os inscritos.
- * @param {string} eventName nome do evento
- * @param {any} payload dados enviados aos inscritos
- */
-export function emit(eventName, payload) {
-  (listeners[eventName] ?? []).forEach((fn) => fn(payload));
+export function emit(evento, dados) {
+  ouvintes.get(evento)?.forEach((funcao) => funcao(dados));
 }
