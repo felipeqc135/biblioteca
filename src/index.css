@@ -9,10 +9,10 @@
   --borda: #2d333b;
   --texto: #e6edf3;
   --muted: #8b949e;
-  --destaque: #8b5cf6;
-  --destaque-hover: #7c3aed;
-  --verde: #3fb950;
-  --vermelho: #f85149;
+  --destaque: #6f68b0;
+  --destaque-hover: #5f579e;
+  --verde: #7da37f;
+  --vermelho: #c07a72;
   --raio: 12px;
 }
 
@@ -47,8 +47,9 @@ body {
   width: 52px;
   height: 52px;
   border-radius: 14px;
-  background: linear-gradient(135deg, #8b5cf6, #22d3ee);
-  color: #fff;
+  background: var(--painel-2);
+  border: 1px solid var(--borda);
+  color: #c9d1d9;
   font-size: 28px;
   font-weight: 800;
   display: flex;
@@ -66,18 +67,6 @@ body {
   font-size: 14px;
 }
 
-.leitor {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.leitor label {
-  font-size: 13px;
-  color: var(--muted);
-}
-
-.leitor input,
 .busca {
   background: var(--painel);
   border: 1px solid var(--borda);
@@ -88,41 +77,18 @@ body {
   outline: none;
 }
 
-.leitor input:focus,
 .busca:focus {
   border-color: var(--destaque);
 }
 
-/* ---------- contadores ---------- */
+/* ---------- resumo ---------- */
 
-.contadores {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
+.resumo {
   max-width: 1100px;
   margin: 0 auto;
   padding: 0 24px 8px;
-}
-
-.contador {
-  flex: 1;
-  min-width: 150px;
-  background: var(--painel);
-  border: 1px solid var(--borda);
-  border-radius: var(--raio);
-  padding: 14px 18px;
-  display: flex;
-  flex-direction: column;
-}
-
-.contador strong {
-  font-size: 28px;
-  color: var(--destaque);
-}
-
-.contador span {
   color: var(--muted);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 /* ---------- ferramentas ---------- */
@@ -193,9 +159,11 @@ main {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 40px;
-  font-weight: 800;
-  color: rgba(255, 255, 255, 0.92);
+  background: var(--painel-2);
+  border-bottom: 1px solid var(--borda);
+  font-size: 34px;
+  font-weight: 700;
+  color: var(--muted);
   letter-spacing: 1px;
 }
 
@@ -244,13 +212,8 @@ main {
   font-size: 12px;
 }
 
-.detalhes {
-  color: var(--muted);
-  font-size: 13px;
-}
-
 .status {
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
   margin-top: 4px;
 }
@@ -370,14 +333,30 @@ main {
   color: var(--vermelho);
 }
 
+/* ---------- registro discreto no fim da página ---------- */
+
+.registro-rodape {
+  margin-top: 32px;
+  padding-top: 16px;
+  border-top: 1px solid var(--borda);
+}
+
+.registro-rodape h2 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
 .registro {
   list-style: none;
 }
 
 .registro li {
-  padding: 8px 0;
+  padding: 6px 0;
   border-top: 1px solid var(--borda);
-  font-size: 14px;
+  font-size: 13px;
+  color: var(--muted);
 }
 
 .registro li:first-child {

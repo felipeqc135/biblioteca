@@ -1,4 +1,4 @@
-// Card de um livro do acervo: capa, dados, status e ações
+// Card de um livro do acervo: capa neutra, dados essenciais e ações
 // (emprestar, devolver e reservar quando esgotado).
 import { iniciais } from "../livros.js";
 
@@ -15,20 +15,12 @@ export default function LivroCard({
 
   return (
     <article className="card">
-      <div
-        className="capa"
-        style={{ background: `linear-gradient(135deg, ${livro.cor}, #161b22)` }}
-      >
-        {iniciais(livro.titulo)}
-      </div>
+      <div className="capa">{iniciais(livro.titulo)}</div>
 
       <div className="corpo">
         <h3>{livro.titulo}</h3>
         <p className="autor">{livro.autor}</p>
         <span className="etiqueta">{livro.genero}</span>
-        <p className="detalhes">
-          {livro.ano} · {livro.paginas} páginas
-        </p>
 
         <p className={`status ${esgotado ? "esgotado" : "disponivel"}`}>
           {esgotado

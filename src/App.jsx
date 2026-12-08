@@ -23,7 +23,6 @@ function carregarEstado() {
 
 export default function App() {
   const [estado, setEstado] = useState(carregarEstado);
-  const [nome, setNome] = useState("");
   const [busca, setBusca] = useState("");
   const [generoAtivo, setGeneroAtivo] = useState("Todos");
 
@@ -37,13 +36,11 @@ export default function App() {
     localStorage.setItem(CHAVE, JSON.stringify(estado));
   }, [estado]);
 
-  const nomeLeitor = nome.trim() === "" ? "Leitor" : nome.trim();
   const emprestadosDe = (livro) => estado.emprestados[livro.id] || 0;
   const disponiveisDe = (livro) => livro.exemplares - emprestadosDe(livro);
   const filaDe = (livro) => estado.reservas[livro.id] || [];
 
   const totalDisponiveis = LIVROS.reduce((soma, livro) => soma + disponiveisDe(livro), 0);
-  const totalEmprestados = LIVROS.reduce((soma, livro) => soma + emprestadosDe(livro), 0);
 
   const filtrados = useMemo(() => {
     const termo = normalizar(busca);
@@ -74,7 +71,7 @@ export default function App() {
       ...atual,
       emprestados: { ...atual.emprestados, [id]: (atual.emprestados[id] || 0) + 1 },
     }));
-    registrar(`${nomeLeitor} pegou "${livro.titulo}" emprestado.`);
+    registrar(`Você pegou "${livro.titulo}" emprestado.`);
   }
 
   function devolver(id) {
@@ -84,8 +81,8 @@ export default function App() {
     let texto = `"${livro.titulo}" foi devolvido.`;
     const novaFila = [...fila];
     if (novaFila.length > 0) {
-      const proximo = novaFila.shift();
-      texto += ` Agora o livro está reservado para ${proximo} (primeiro da fila).`;
+      novaFila.shift();
+      texto += " Agora o livro está reservado para o primeiro da fila.";
     }
     setEstado((atual) => ({
       ...atual,
@@ -99,16 +96,17 @@ export default function App() {
     const livro = LIVROS.find((l) => l.id === id);
     if (!livro) return;
     const fila = filaDe(livro);
-    if (fila.includes(nomeLeitor)) {
+    // A fila guarda só a posição, sem nome: uma entrada por pessoa.
+    if (fila.length > 0) {
       alert("Você já está na fila de espera desse livro.");
       return;
     }
     setEstado((atual) => ({
       ...atual,
-      reservas: { ...atual.reservas, [id]: [...fila, nomeLeitor] },
+      reservas: { ...atual.reservas, [id]: [...fila, true] },
     }));
     registrar(
-      `${nomeLeitor} entrou na fila de espera de "${livro.titulo}" (posição ${fila.length + 1}).`
+      `Você entrou na fila de espera de "${livro.titulo}" (posição ${fila.length + 1}).`
     );
   }
 
@@ -117,12 +115,9 @@ export default function App() {
     if (!livro) return;
     setEstado((atual) => ({
       ...atual,
-      reservas: {
-        ...atual.reservas,
-        [id]: filaDe(livro).filter((n) => n !== nomeLeitor),
-      },
+      reservas: { ...atual.reservas, [id]: [] },
     }));
-    registrar(`${nomeLeitor} saiu da fila de espera de "${livro.titulo}".`);
+    registrar(`Você saiu da fila de espera de "${livro.titulo}".`);
   }
 
   async function buscarGoogleBooks(evento) {
@@ -166,33 +161,11 @@ export default function App() {
             <p>Acervo, empréstimos e reservas em um só lugar.</p>
           </div>
         </div>
-        <div className="leitor">
-          <label htmlFor="nome">Seu nome</label>
-          <input
-            id="nome"
-            type="text"
-            placeholder="Digite seu nome"
-            autoComplete="off"
-            value={nome}
-            onChange={(e) => setNome(e.target.value)}
-          />
-        </div>
       </header>
 
-      <div className="contadores">
-        <div className="contador">
-          <strong>{LIVROS.length}</strong>
-          <span>livros no acervo</span>
-        </div>
-        <div className="contador">
-          <strong>{totalDisponiveis}</strong>
-          <span>exemplares disponíveis</span>
-        </div>
-        <div className="contador">
-          <strong>{totalEmprestados}</strong>
-          <span>emprestados agora</span>
-        </div>
-      </div>
+      <p className="resumo">
+        {LIVROS.length} livros · {totalDisponiveis} exemplares disponíveis
+      </p>
 
       <main>
         {/* Acervo local */}
@@ -248,10 +221,7 @@ export default function App() {
             {livrosComFila.map((livro) => (
               <div key={livro.id} className="fila-item">
                 <p className="fila-nomes">
-                  <b>{livro.titulo}</b> —{" "}
-                  {filaDe(livro)
-                    .map((n, i) => `${i + 1}º ${n}`)
-                    .join(" · ")}
+                  <b>{livro.titulo}</b> — você está em 1º na fila
                 </p>
                 <button
                   type="button"
@@ -343,9 +313,8 @@ export default function App() {
           )}
         </section>
 
-        <section className="painel">
+        <section className="registro-rodape">
           <h2>Registro</h2>
-          <p className="descricao">Últimas ações feitas na biblioteca.</p>
           <ul className="registro">
             {estado.registro.length === 0 ? (
               <li>
