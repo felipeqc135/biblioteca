@@ -253,6 +253,7 @@ main {
 
 .acoes {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   margin-top: 12px;
 }
@@ -263,7 +264,7 @@ button {
 }
 
 .btn {
-  flex: 1;
+  flex: 1 1 70px;
   border: none;
   border-radius: 8px;
   padding: 9px 10px;
