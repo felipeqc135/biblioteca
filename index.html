@@ -1,13 +1,59 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Biblioteca Digital — Trabalho 02 · PTAC 2</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biblioteca Digital</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="marca">
+      <div class="logo">B</div>
+      <div>
+        <h1>Biblioteca Digital</h1>
+        <p>Acervo, empréstimos e reservas em um só lugar.</p>
+      </div>
+    </div>
+    <div class="leitor">
+      <label for="nome">Seu nome</label>
+      <input id="nome" type="text" placeholder="Digite seu nome" autocomplete="off">
+    </div>
+  </header>
+
+  <div class="contadores">
+    <div class="contador"><strong id="total-livros">0</strong><span>livros no acervo</span></div>
+    <div class="contador"><strong id="total-disponiveis">0</strong><span>exemplares disponíveis</span></div>
+    <div class="contador"><strong id="total-emprestados">0</strong><span>emprestados agora</span></div>
+  </div>
+
+  <main>
+    <section class="ferramentas">
+      <input id="busca" type="search" placeholder="Buscar por título ou autor..." autocomplete="off">
+      <div id="generos" class="chips"></div>
+    </section>
+
+    <section id="livros" class="grade"></section>
+    <p id="vazio" class="vazio" hidden>Nenhum livro encontrado com essa busca.</p>
+
+    <section id="fila-secao" class="painel" hidden>
+      <h2>Fila de espera</h2>
+      <p class="descricao">Quem está esperando um livro que está emprestado no momento.</p>
+      <div id="fila"></div>
+    </section>
+
+    <section class="painel">
+      <h2>Registro</h2>
+      <p class="descricao">Últimas ações feitas na biblioteca.</p>
+      <ul id="registro" class="registro"></ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>Biblioteca Digital &mdash; Trabalho de Programação e Tecnologias para Aplicações Cliente 2 (PTAC 2) &mdash; IFMS</p>
+  </footer>
+
+  <script src="livros.js"></script>
+  <script src="app.js"></script>
+</body>
 </html>

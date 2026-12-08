@@ -1,0 +1,394 @@
+/* Biblioteca Digital — tema moderno escuro */
+
+:root {
+  --fundo: #0d1117;
+  --painel: #161b22;
+  --painel-2: #1c2128;
+  --borda: #2d333b;
+  --texto: #e6edf3;
+  --muted: #8b949e;
+  --destaque: #8b5cf6;
+  --destaque-hover: #7c3aed;
+  --verde: #3fb950;
+  --vermelho: #f85149;
+  --raio: 12px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+/* ---------- topo ---------- */
+
+.topo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 24px 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.logo {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #8b5cf6, #22d3ee);
+  color: #fff;
+  font-size: 28px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.marca h1 {
+  font-size: 26px;
+  letter-spacing: -0.5px;
+}
+
+.marca p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.leitor {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.leitor label {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.leitor input,
+#busca {
+  background: var(--painel);
+  border: 1px solid var(--borda);
+  color: var(--texto);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 15px;
+  outline: none;
+}
+
+.leitor input:focus,
+#busca:focus {
+  border-color: var(--destaque);
+}
+
+/* ---------- contadores ---------- */
+
+.contadores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px 8px;
+}
+
+.contador {
+  flex: 1;
+  min-width: 150px;
+  background: var(--painel);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+.contador strong {
+  font-size: 28px;
+  color: var(--destaque);
+}
+
+.contador span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* ---------- ferramentas ---------- */
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 16px 24px 40px;
+}
+
+.ferramentas {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+#busca {
+  width: 100%;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  background: var(--painel);
+  border: 1px solid var(--borda);
+  color: var(--texto);
+  border-radius: 999px;
+  padding: 7px 16px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.chip:hover {
+  border-color: var(--destaque);
+}
+
+.chip.ativo {
+  background: var(--destaque);
+  border-color: var(--destaque);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* ---------- grade de livros ---------- */
+
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: var(--painel);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.capa {
+  height: 110px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.92);
+  letter-spacing: 1px;
+}
+
+.corpo {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.corpo h3 {
+  font-size: 17px;
+  line-height: 1.3;
+}
+
+.autor {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.etiqueta {
+  display: inline-block;
+  align-self: flex-start;
+  background: var(--painel-2);
+  border: 1px solid var(--borda);
+  color: #c9d1d9;
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 12px;
+}
+
+.detalhes {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.status {
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+.status.disponivel {
+  color: var(--verde);
+}
+
+.status.esgotado {
+  color: var(--vermelho);
+}
+
+.acoes {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.btn {
+  flex: 1;
+  border: none;
+  border-radius: 8px;
+  padding: 9px 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.btn-primario {
+  background: var(--destaque);
+  color: #fff;
+}
+
+.btn-primario:hover {
+  background: var(--destaque-hover);
+}
+
+.btn-primario:disabled {
+  background: var(--painel-2);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.btn-fantasma {
+  background: transparent;
+  border: 1px solid var(--borda);
+  color: var(--texto);
+}
+
+.btn-fantasma:hover {
+  border-color: var(--destaque);
+}
+
+.vazio {
+  text-align: center;
+  color: var(--muted);
+  padding: 32px 0;
+}
+
+/* ---------- painéis ---------- */
+
+.painel {
+  background: var(--painel);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 20px;
+  margin-top: 24px;
+}
+
+.painel h2 {
+  font-size: 19px;
+  margin-bottom: 4px;
+}
+
+.descricao {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.fila-item {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-top: 1px solid var(--borda);
+}
+
+.fila-item:first-of-type {
+  border-top: none;
+}
+
+.fila-nomes {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.fila-nomes b {
+  color: var(--texto);
+}
+
+.btn-pequeno {
+  background: transparent;
+  border: 1px solid var(--borda);
+  color: var(--texto);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 13px;
+}
+
+.btn-pequeno:hover {
+  border-color: var(--vermelho);
+  color: var(--vermelho);
+}
+
+.registro {
+  list-style: none;
+}
+
+.registro li {
+  padding: 8px 0;
+  border-top: 1px solid var(--borda);
+  font-size: 14px;
+}
+
+.registro li:first-child {
+  border-top: none;
+}
+
+.registro time {
+  color: var(--muted);
+  font-size: 12px;
+  display: block;
+}
+
+.registro .nada {
+  color: var(--muted);
+}
+
+/* ---------- rodapé ---------- */
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  padding: 20px 24px 32px;
+}
