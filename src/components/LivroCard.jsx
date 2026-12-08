@@ -1,5 +1,7 @@
-// Card de um livro do acervo: capa neutra, dados essenciais e ações
+// Card de um livro do acervo: capa com a imagem de verdade (ou as
+// iniciais se a imagem falhar), dados essenciais e ações
 // (emprestar, devolver e reservar quando esgotado).
+import { useState } from "react";
 import { iniciais } from "../livros.js";
 
 export default function LivroCard({
@@ -12,10 +14,22 @@ export default function LivroCard({
   onReservar,
 }) {
   const esgotado = disponiveis <= 0;
+  const [semImagem, setSemImagem] = useState(false);
 
   return (
     <article className="card">
-      <div className="capa">{iniciais(livro.titulo)}</div>
+      <div className="capa">
+        {semImagem || !livro.capa ? (
+          iniciais(livro.titulo)
+        ) : (
+          <img
+            src={livro.capa}
+            alt={`Capa de ${livro.titulo}`}
+            loading="lazy"
+            onError={() => setSemImagem(true)}
+          />
+        )}
+      </div>
 
       <div className="corpo">
         <h3>{livro.titulo}</h3>
