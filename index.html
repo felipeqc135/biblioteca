@@ -1,59 +1,16 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Biblioteca Digital</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <header class="topo">
-    <div class="marca">
-      <div class="logo">B</div>
-      <div>
-        <h1>Biblioteca Digital</h1>
-        <p>Acervo, empréstimos e reservas em um só lugar.</p>
-      </div>
-    </div>
-    <div class="leitor">
-      <label for="nome">Seu nome</label>
-      <input id="nome" type="text" placeholder="Digite seu nome" autocomplete="off">
-    </div>
-  </header>
-
-  <div class="contadores">
-    <div class="contador"><strong id="total-livros">0</strong><span>livros no acervo</span></div>
-    <div class="contador"><strong id="total-disponiveis">0</strong><span>exemplares disponíveis</span></div>
-    <div class="contador"><strong id="total-emprestados">0</strong><span>emprestados agora</span></div>
-  </div>
-
-  <main>
-    <section class="ferramentas">
-      <input id="busca" type="search" placeholder="Buscar por título ou autor..." autocomplete="off">
-      <div id="generos" class="chips"></div>
-    </section>
-
-    <section id="livros" class="grade"></section>
-    <p id="vazio" class="vazio" hidden>Nenhum livro encontrado com essa busca.</p>
-
-    <section id="fila-secao" class="painel" hidden>
-      <h2>Fila de espera</h2>
-      <p class="descricao">Quem está esperando um livro que está emprestado no momento.</p>
-      <div id="fila"></div>
-    </section>
-
-    <section class="painel">
-      <h2>Registro</h2>
-      <p class="descricao">Últimas ações feitas na biblioteca.</p>
-      <ul id="registro" class="registro"></ul>
-    </section>
-  </main>
-
-  <footer>
-    <p>Biblioteca Digital &mdash; Trabalho de Programação e Tecnologias para Aplicações Cliente 2 (PTAC 2) &mdash; IFMS</p>
-  </footer>
-
-  <script src="livros.js"></script>
-  <script src="app.js"></script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238b5cf6'/%3E%3Ctext x='32' y='44' font-size='36' font-weight='bold' text-anchor='middle' fill='white' font-family='Arial'%3EB%3C/text%3E%3C/svg%3E"
+    />
+    <title>Biblioteca Digital</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>
