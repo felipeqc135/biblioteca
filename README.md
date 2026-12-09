@@ -54,7 +54,7 @@ Quando o site abre, o `carregarEstado` lê o que estava guardado e devolve o est
 
 ### Versão desktop
 
-![Versão desktop](captura-desktop.png)
+![Versão desktop](captura-desktop.jpg)
 
 ### Versão mobile
 
@@ -62,7 +62,7 @@ Quando o site abre, o `carregarEstado` lê o que estava guardado e devolve o est
 
 ### Tema escuro
 
-![Tema escuro](captura-tema-escuro.png)
+![Tema escuro](captura-tema-escuro.jpg)
 
 ## Commits
 
